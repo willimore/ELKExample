@@ -1,0 +1,35 @@
+pipeline:
+  id: pipeline_willimore_ELKExample_build_5615
+  name: pipeline_willimore_ELKExample_build_5615
+  stages:
+    - name: Build and Test
+      id: build_and_test
+      runtime: cloud
+      platform:
+        os: linux
+        arch: amd64
+      clone:
+        enabled: true
+      cache:
+        enabled: true
+      build-intelligence:
+        enabled: true
+      steps:
+        - name: Build and Test
+          id: build_test
+          run:
+            shell: bash
+            script: |-
+              sudo apt-get update -qq
+              sudo apt-get install -y -qq openjdk-8-jdk
+              export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
+              export PATH="$JAVA_HOME/bin:$PATH"
+              java -version
+              export CI=true
+              mvn -B verify
+            report:
+              type: junit
+              paths:
+                - target/surefire-reports/*.xml
+  tags:
+    onboarding: "true"
