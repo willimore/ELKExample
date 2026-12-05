@@ -31,5 +31,15 @@ pipeline:
               type: junit
               paths:
                 - target/surefire-reports/*.xml
+        - name: build_and_push
+          id: build_and_push
+          build:
+            uses: buildAndPushToDocker
+            with:
+              connector: dockerhub_connector
+              repo: willimore/springbootapp-harness
+              tags:
+                - <+pipeline.sequenceId>
+                - latest
   tags:
     onboarding: "true"
